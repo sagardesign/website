@@ -1,46 +1,88 @@
-# Sagar.design — Premium Studio & Creative Engineering Website
+# Sagar.design
 
-Sagar.design is a cinematic, highly-interactive creative studio portfolio built using **Next.js 15 (App Router)** and **React 19**. It features advanced layouts, micro-interactions, smooth inertial scroll, and real-time interactive 3D elements.
+The official website of **Sagar.design** — a design practice focused on crafting thoughtful digital experiences through minimal design, modern engineering, and purposeful motion.
 
-## 🚀 Tech Stack
+---
 
-- **Core**: Next.js 15 (App Router), React 19, TypeScript
-- **Styling**: Tailwind CSS v4 (configured via custom CSS theme variables)
-- **3D Graphics**: Three.js, React Three Fiber (R3F), React Three Drei
-- **Animations**: Framer Motion
-- **Inertial Scroll**: Lenis Smooth Scroll
-- **Icons**: Lucide React
+## Philosophy
 
-## 💎 Design Aesthetic & System
+Every element should have a purpose.
 
-- **Palette**: Dark theme (Background `#050816`, Surface `#111827`, Accent Indigo `#6366F1`, Accent 2 Violet `#8B5CF6`, Highlight Sky `#38BDF8`)
-- **Typography**: Space Grotesk (headings), Inter (body), JetBrains Mono (status/counters/details)
-- **Glow & Glassmorphic overlays**: Custom blurring panels and trailing mouse halos.
+Every interaction should feel natural.
 
-## 🛠️ Getting Started
+Every detail should earn its place.
 
-First, install the package dependencies:
+Sagar.design exists to create digital products that are simple, fast, and memorable.
 
-```bash
-npm install --legacy-peer-deps
+---
+
+## Tech Stack
+
+* Next.js 15
+* React 19
+* TypeScript
+* Tailwind CSS
+* Framer Motion
+* Three.js
+* React Three Fiber
+* Lenis
+* Lucide React
+
+---
+
+## Features
+
+* Minimal interface
+* Responsive design
+* Accessible components
+* Smooth motion
+* Interactive 3D elements
+* SEO-ready architecture
+* Modular component system
+* Optimized performance
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/
+├── components/
+├── hooks/
+├── lib/
+├── styles/
+└── utils/
+
+public/
 ```
 
-*Note: `--legacy-peer-deps` is recommended to bridge React 19 peer requirements for React Three Fiber components.*
+---
 
-Then, start the local development server:
+## Development
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to explore the cinematic studio experience.
+---
 
-## 📦 Directory Structure
+## Built With
 
-- `src/app/` — Global styling configs, layout rules, and metadata definitions.
-- `src/components/providers/` — Inertial Lenis provider wraps for children.
-- `src/components/ui/` — CustomCursor tracker, Magnetic pull wrappers, GlassCard 3D tilt structures, and the SD Monogram Loading animation.
-- `src/components/sections/` — Modular pages sections (Hero, Bento Grid Services, Featured Projects, Process timeline, Case Studies, Tech Stack, Testimonials, Pricing, Blog Preview, Contact, Footer).
-- `src/utils/` — Merging Tailwind Class helpers (`cn.ts`).
-- `public/` — Stored project mockup graphics.
+This project is built using modern web technologies with an emphasis on performance, accessibility, maintainability, and thoughtful user experience.
 
+---
+
+## License
+
+Copyright © Sagar.design
+
+All rights reserved.
