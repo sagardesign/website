@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --border: rgba(255, 255, 255, 0.1);
+
+  --secondary-text: #FFFFFF;
+  --primary-text: #FFFFFF;
 }
 
-@theme inline {
+.light {
+  --background: #FFFFFF;
+  --foreground: #000000;
+  --border: rgb(0, 0, 0);
+
+  --secondary-text: #000000;
+  --primary-text: #000000;
+}
+
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-border: var(--border);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-secondary-text: var(--secondary-text);
+  --color-primary-text: var(--primary-text);
+  --color-accent-1: var(--foreground);
+  --color-accent-2: var(--background);
+  --color-highlight: var(--foreground);
+  --color-accent: var(--foreground);
+
+  /* Map all default Tailwind gray/neutral tokens strictly to binary Black/White colors */
+  --color-gray-50: var(--background);
+  --color-gray-100: var(--background);
+  --color-gray-200: var(--border);
+  --color-gray-300: var(--border);
+  --color-gray-400: var(--foreground);
+  --color-gray-500: var(--foreground);
+  --color-gray-600: var(--foreground);
+  --color-gray-700: var(--border);
+  --color-gray-800: var(--border);
+  --color-gray-900: var(--foreground);
+
+  --color-neutral-50: var(--background);
+  --color-neutral-100: var(--background);
+  --color-neutral-200: var(--border);
+  --color-neutral-300: var(--border);
+  --color-neutral-400: var(--foreground);
+  --color-neutral-500: var(--foreground);
+  --color-neutral-600: var(--foreground);
+  --color-neutral-700: var(--border);
+  --color-neutral-750: var(--border);
+  --color-neutral-800: var(--border);
+  --color-neutral-850: var(--border);
+  --color-neutral-900: var(--foreground);
+  --color-neutral-950: var(--background);
+
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: "";
+  opacity: 0.022;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* Selection Color */
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* Lenis Smooth Scroll Configuration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis-target {
+  scroll-behavior: auto !important;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Increased Glassmorphism Styling */
+.subtle-glass {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.light .subtle-glass {
+  background: rgba(0, 0, 0, 0.025);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+}
+
+/* Typography styles */
+.text-huge {
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+/* Disable cursor on desktop */
+@media (min-width: 768px) {
+  .custom-cursor-active {
+    cursor: none;
+  }
+
+  .custom-cursor-active a,
+  .custom-cursor-active button,
+  .custom-cursor-active [role="button"],
+  .custom-cursor-active input,
+  .custom-cursor-active textarea {
+    cursor: none;
+  }
 }
